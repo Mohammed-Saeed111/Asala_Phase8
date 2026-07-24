@@ -1,0 +1,6 @@
+{
+  "name": "asala-hub-phase8",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": { "nodemailer": "^6.9.14" }
+}

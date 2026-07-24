@@ -1,0 +1,17 @@
+import express from "express";
+import { protect, optionalAuth } from "../middlewares/authMiddleware.js";
+import { adminOnly } from "../middlewares/adminMiddleware.js";
+import { getStatus, updateMaintenance, subscribeMaintenance } from "../controllers/systemController.js";
+import { createTicket, myTickets, listTickets, replyTicket } from "../controllers/supportController.js";
+import { getLegal, updateLegal } from "../controllers/legalController.js";
+const router = express.Router();
+router.get("/status", getStatus);
+router.post("/maintenance/subscribe", subscribeMaintenance);
+router.get("/legal/:key", getLegal);
+router.post("/support/tickets", optionalAuth, createTicket);
+router.get("/support/my-tickets", protect, myTickets);
+router.put("/maintenance", protect, adminOnly, updateMaintenance);
+router.put("/legal/:key", protect, adminOnly, updateLegal);
+router.get("/support/tickets", protect, adminOnly, listTickets);
+router.put("/support/tickets/:id", protect, adminOnly, replyTicket);
+export default router;
